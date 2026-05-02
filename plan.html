@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Plan · Twelve Days West</title>
+  <meta name="description" content="Eight days, hour by hour. Per-activity image cards with parking + meals + hotel options per night." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' font-family='Georgia' font-style='italic'>12</text></svg>" />
+</head>
+<body lang="en">
+
+<nav class="nav is-visible">
+  <a class="nav__brand" href="./">Twelve Days <em>West</em></a>
+  <div class="nav__links">
+    <a href="./" data-i18n="nav.story">Story</a>
+    <a href="plan.html" class="active" data-i18n="nav.plan">Plan</a>
+    <a href="restaurants.html" data-i18n="nav.restaurants">Tables</a>
+    <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" data-i18n="nav.notes">Notes</a>
+    <div class="lang">
+      <button data-lang="en" class="is-active">EN</button>
+      <button data-lang="zh">中</button>
+    </div>
+  </div>
+  <button class="nav__toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<!-- Plan intro -->
+<section class="section page-top">
+  <div class="section__eyebrow" data-i18n="plan.eyebrow">DAY-BY-DAY</div>
+  <h1 class="section__title" data-i18n="plan.title">The whole eight days, hour by hour.</h1>
+  <p class="section__sub" data-i18n="plan.sub">Per-activity image card. Parking notes. Meals + hotel options each night.</p>
+
+  <div class="map-wrap fade-up">
+    <div style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: center;">
+      <div>
+        <div class="mono" style="color: var(--mist); margin-bottom: 0.75rem;">ROUTE</div>
+        <div class="serif" style="font-size: clamp(1.5rem, 2.5vw, 2.25rem); font-style: italic; line-height: 1.2; letter-spacing: -0.02em;">
+          <span data-en="SJC → Apple Park → Big Sur → Pismo → Disney → LA → La Jolla → SAN" data-zh="SJC → Apple Park → Big Sur → Pismo → 迪士尼 → 洛杉矶 → La Jolla → SAN">SJC → Apple Park → Big Sur → Pismo → Disney → LA → La Jolla → SAN</span>
+        </div>
+        <div class="mono" style="color: var(--mist); margin-top: 1rem; font-size: 0.7rem;">
+          <span data-en="8 DAYS · 7 NIGHTS · 750 MI · 5 HOTELS" data-zh="8 日 · 7 晚 · 750 英里 · 5 家酒店">8 DAYS · 7 NIGHTS · 750 MI · 5 HOTELS</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 500 220" style="width: 100%; height: auto;" aria-label="Route map" id="route-svg">
+        <defs>
+          <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1F4E5F"/>
+            <stop offset="55%" stop-color="#E76F2E"/>
+            <stop offset="100%" stop-color="#1A1614"/>
+          </linearGradient>
+        </defs>
+        <path id="route-path" d="M 50 60 Q 110 40 130 75 T 220 130 T 280 160 T 360 170 T 460 180"
+              fill="none" stroke="url(#route)" stroke-width="2.5" stroke-linecap="round"
+              stroke-dasharray="4 6" />
+        <g font-family="JetBrains Mono, monospace" font-size="9" fill="#1A1614">
+          <circle cx="50" cy="60" r="5" fill="#E76F2E" class="route-pin"/><text x="50" y="48" text-anchor="middle">SJC</text>
+          <circle cx="100" cy="65" r="3" fill="#1A1614" class="route-pin"/><text x="100" y="82" text-anchor="middle">APPLE</text>
+          <circle cx="220" cy="130" r="3.5" fill="#1A1614" class="route-pin"/><text x="220" y="148" text-anchor="middle">BIG SUR</text>
+          <circle cx="280" cy="155" r="3.5" fill="#E76F2E" class="route-pin"/><text x="280" y="172" text-anchor="middle">PISMO</text>
+          <circle cx="340" cy="170" r="3" fill="#1A1614" class="route-pin"/><text x="340" y="158" text-anchor="middle">DISNEY</text>
+          <circle cx="380" cy="175" r="3" fill="#1A1614" class="route-pin"/><text x="380" y="190" text-anchor="middle">LA</text>
+          <circle cx="460" cy="180" r="5" fill="#1F4E5F" class="route-pin"/><text x="460" y="200" text-anchor="middle">SAN</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Per-day plan with activities + meals + hotels -->
+<main id="plan-days" class="plan-days" aria-label="Eight days of activities, meals and hotels"></main>
+
+<section class="outro" style="margin-top: 0;">
+  <p class="outro__quote serif">— a coast in eight days —</p>
+  <div class="outro__byline" data-i18n="outro.byline">BUILT IN 24H · BY CLAUDE CODE</div>
+</section>
+
+<script src="data/i18n.js"></script>
+<script src="data/days.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  function init(){
+    const root = document.querySelector('#plan-days');
+    if (!root || !window.DAYS) return;
+    const lang = document.body.getAttribute('lang') || 'en';
+    const restById = {};
+    if (window.RESTAURANTS) window.RESTAURANTS.forEach(r => restById[r.id] = r);
+
+    root.innerHTML = window.DAYS.map((d, i) => `
+      <article class="plan-day" data-overlay="${d.overlay || 'arrival'}" data-idx="${i}">
+        <header class="plan-day__head">
+          <div class="plan-day__num serif">${String(d.num).padStart(2,'0')}</div>
+          <div class="plan-day__meta">
+            <div class="mono">${d.date} · ${(lang === 'zh' ? d.dow.zh : d.dow.en.toUpperCase())} · ${(lang === 'zh' ? d.place.zh : d.place.en.toUpperCase())}</div>
+            <h2 class="serif">${d.title[lang] || d.title.en}</h2>
+          </div>
+        </header>
+
+        <div class="plan-day__activities">
+          ${(d.activities || []).map(a => `
+            <article class="act-card fade-up">
+              <div class="act-card__media">
+                <img src="${a.image}" alt="${esc(a.title.en)}" loading="lazy" decoding="async" />
+                <div class="act-card__time mono">${a.time}</div>
+              </div>
+              <div class="act-card__body">
+                <h3 class="act-card__title serif">${a.title[lang] || a.title.en}</h3>
+                <p class="act-card__desc">${a.desc[lang] || a.desc.en}</p>
+                ${a.parking && (a.parking[lang] || a.parking.en) !== '—' ? `
+                  <div class="act-card__parking">
+                    <span class="mono">P</span>
+                    <span>${a.parking[lang] || a.parking.en}</span>
+                  </div>
+                ` : ''}
+                ${a.link && a.link.url ? `
+                  <a class="act-card__link mono" href="${a.link.url}" target="_blank" rel="noopener noreferrer">${a.link.label}</a>
+                ` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        ${(d.meals || []).length > 0 ? `
+          <div class="plan-day__meals">
+            <div class="mono" style="color: var(--mist); margin-bottom: 0.85rem; letter-spacing: 0.3em;">
+              ${lang === 'zh' ? '今日餐厅' : "TODAY · TABLES"}
+            </div>
+            <div class="meals-strip">
+              ${d.meals.map(m => {
+                const r = restById[m.id];
+                if (!r) return '';
+                return `
+                  <a class="meal-card" href="restaurants.html#r${r.id}">
+                    <div class="meal-card__media"><img src="${r.img}" alt="${esc(r.name.en)}" loading="lazy" /></div>
+                    <div class="meal-card__body">
+                      <div class="meal-card__time mono">${m.time}</div>
+                      <div class="meal-card__name serif">${r.name[lang] || r.name.en}</div>
+                      <div class="meal-card__type">${r.type[lang] || r.type.en}</div>
+                      <div class="meal-card__meta mono">${r.price} · ${r.city}${r.tag === 'must' ? ' · ★ RESERVE' : ''}</div>
+                    </div>
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="plan-day__hotels">
+          <div class="mono" style="color: var(--mist); margin-bottom: 0.85rem; letter-spacing: 0.3em;">
+            ${lang === 'zh' ? '今夜 · 住宿选项' : "TONIGHT · STAY OPTIONS"}
+          </div>
+          <div class="hotel-grid">
+            ${(d.hotels || []).map(h => `
+              <a class="hotel-card" href="${h.url}" target="_blank" rel="noopener noreferrer">
+                ${h.image ? `<div class="hotel-card__media"><img src="${h.image}" alt="${esc(h.name)}" loading="lazy" /></div>` : ''}
+                <div class="hotel-card__body">
+                  <div class="hotel-card__head">
+                    <span class="hotel-card__tag mono">${h.tag}</span>
+                    <span class="hotel-card__price mono">${h.price}</span>
+                  </div>
+                  <div class="hotel-card__name serif">${h.name}</div>
+                  <div class="hotel-card__note">${h.note[lang] || h.note.en}</div>
+                  ${h.parking && (h.parking[lang] || h.parking.en) !== '—' ? `
+                    <div class="hotel-card__parking">
+                      <span class="mono">P</span>
+                      <span>${h.parking[lang] || h.parking.en}</span>
+                    </div>
+                  ` : ''}
+                  <div class="hotel-card__cta mono">${lang === 'zh' ? '预订 →' : 'BOOK →'}</div>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // Fade-in observer
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }});
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Animated route line draw
+    const path = document.querySelector('#route-path');
+    if (path && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(0.22, 1, 0.36, 1)';
+      const ro = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            requestAnimationFrame(() => { path.style.strokeDashoffset = '0'; });
+            ro.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      ro.observe(path);
+    }
+  }
+
+  function esc(s){return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  document.addEventListener('langchange', init);
+})();
+</script>
+
+</body>
+</html>

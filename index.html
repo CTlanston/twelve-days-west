@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Twelve Days West · A California Film</title>
+  <meta name="description" content="A bilingual cinematic record of eight days from SJC to San Diego — 2026.05.08–05.15." />
+  <meta name="theme-color" content="#1A1614" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Twelve Days West" />
+  <meta property="og:description" content="SJC → San Diego, May 8–15, 2026. An 8-chapter cinematic scroll." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=1200&auto=format&fit=crop&q=70" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&family=Caveat&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' font-family='Georgia' font-style='italic'>12</text></svg>" />
+</head>
+<body lang="en">
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <a class="nav__brand" href="./">Twelve Days <em>West</em></a>
+  <div class="nav__links">
+    <a href="./" class="active" data-i18n="nav.story">Story</a>
+    <a href="plan.html" data-i18n="nav.plan">Plan</a>
+    <a href="restaurants.html" data-i18n="nav.restaurants">Tables</a>
+    <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" data-i18n="nav.notes">Notes</a>
+    <div class="lang">
+      <button data-lang="en" class="is-active">EN</button>
+      <button data-lang="zh">中</button>
+    </div>
+  </div>
+  <button class="nav__toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero__bg">
+    <img src="https://images.unsplash.com/photo-1542259009477-d625272157b7?w=2880&auto=format&fit=crop&q=80"
+         alt="A coast at golden hour"
+         fetchpriority="high" />
+  </div>
+  <div class="hero__inner">
+    <div class="hero__eyebrow" data-i18n="hero.eyebrow">JUNE 4 — JUNE 15 · 2026</div>
+    <h1 class="hero__title serif">
+      <span data-en="Twelve Days West" data-zh="西行十二日">Twelve Days West</span>
+    </h1>
+    <div class="hero__sub" data-i18n="hero.sub"><strong>HONOLULU → SAN DIEGO</strong></div>
+  </div>
+  <a class="hero__cta" href="#chapters" data-i18n="hero.scroll">SCROLL</a>
+
+  <!-- v10 surprise: live countdown to trip start -->
+  <div class="hero__countdown" id="trip-countdown" aria-label="Countdown to trip">
+    <span class="hero__countdown-num" id="cd-days">—</span>
+    <span class="hero__countdown-lbl"><span data-en="DAYS UNTIL TOUCHDOWN" data-zh="距离启程">DAYS UNTIL TOUCHDOWN</span></span>
+  </div>
+</header>
+
+<!-- ─── PRELUDE / TYPESETTING TEASER ─── -->
+<section class="section" style="padding-block: clamp(4rem, 10vh, 7rem); text-align: center;">
+  <div class="section__eyebrow" data-i18n="chapters.eyebrow">TWELVE DAYS · TWELVE CHAPTERS</div>
+  <h2 class="section__title" style="margin-inline: auto;" data-i18n="chapters.title">A coast, a couple, a film.</h2>
+  <p class="section__sub" style="margin-inline: auto; margin-bottom: 0;" data-i18n="chapters.sub">Twelve days. Two oceans. One slow film, told in twelve chapters.</p>
+</section>
+
+<!-- ─── CINEMATIC TITLE CARD · the magic moment ─── -->
+<section class="title-card" id="title-card">
+  <div>
+    <div class="title-card__line">
+      <span data-en="A FILM IN EIGHT CHAPTERS" data-zh="八章节的一部电影">A FILM IN EIGHT CHAPTERS</span>
+    </div>
+    <h2 class="title-card__quote serif">
+      <span data-en="From wheels-down at SJC to wheels-up at SAN — eight days, fit in one window-seat." data-zh="从 SJC 落地到 SAN 起飞——八天，装在一个靠窗座位里。">From wheels-down at SJC to wheels-up at SAN — eight days, fit in one window-seat.</span>
+    </h2>
+    <div class="title-card__rule"></div>
+    <div class="title-card__cite">JUNE 8 — JUNE 15 · 2026</div>
+  </div>
+</section>
+
+<!-- ─── CHAPTERS ROOT (rendered by JS) ─── -->
+<main id="chapters" class="chapters" aria-label="Twelve days, twelve chapters"></main>
+
+<!-- ─── OUTRO ─── -->
+<section class="outro">
+  <p class="outro__quote" data-i18n="outro.quote">Make the first three seconds matter. Then make the next three minutes feel like a short film. Then make hour twenty-five feel like sharing a secret.</p>
+  <div class="outro__byline" data-i18n="outro.byline">BUILT IN 24 HOURS · BY CLAUDE CODE · A MULTI-ROLE AI CAST</div>
+
+  <div class="stats" style="max-width: 800px; margin: 4rem auto 0;">
+    <div class="stat"><div class="stat__num">8</div><div class="stat__lbl"><span data-en="DAYS" data-zh="日">DAYS</span></div></div>
+    <div class="stat"><div class="stat__num">750</div><div class="stat__lbl"><span data-en="MILES" data-zh="英里">MILES</span></div></div>
+    <div class="stat"><div class="stat__num">33</div><div class="stat__lbl"><span data-en="TABLES" data-zh="餐桌">TABLES</span></div></div>
+    <div class="stat"><div class="stat__num">3</div><div class="stat__lbl"><span data-en="TRAVELERS" data-zh="旅人">TRAVELERS</span></div></div>
+  </div>
+</section>
+
+<!-- ─── DATA + APP ─── -->
+<script src="data/i18n.js"></script>
+<script src="data/chapters.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* Twelve Days West · Design Tokens · v3
+ * NB: Without Figma MCP auth, this file IS the canonical token source.
+ * Variable names follow `category/name` and would map 1:1 to Figma var names. */
+:root {
+  /* Color — bone, ink, pacific, sunfade, mist */
+  --color-bone: #F5F1EA;
+  --color-bone-warm: #EDE6DA;
+  --color-ink: #1A1614;
+  --color-ink-soft: #2B2622;
+  --color-pacific: #1F4E5F;
+  --color-pacific-deep: #143542;
+  --color-sunfade: #E76F2E;
+  --color-sunfade-soft: #F2A672;
+  --color-mist: #9CA8AB;
+  --color-paper: #FAF7F1;
+
+  /* Legacy aliases (for components not yet migrated) */
+  --bone: var(--color-bone);
+  --bone-warm: var(--color-bone-warm);
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --pacific: var(--color-pacific);
+  --pacific-deep: var(--color-pacific-deep);
+  --sunfade: var(--color-sunfade);
+  --sunfade-soft: var(--color-sunfade-soft);
+  --mist: var(--color-mist);
+  --paper: var(--color-paper);
+
+  /* Per-chapter color overlay — the chapter's emotional fingerprint
+     Each is a rgba ramp applied as a multiply layer over the hero image. */
+  --overlay-arrival:  linear-gradient(180deg, rgba(20,30,50,0.55) 0%, rgba(20,30,50,0) 30%, rgba(0,0,0,0) 50%, rgba(20,30,50,0.75) 100%);
+  --overlay-warm:     linear-gradient(180deg, rgba(60,28,10,0.5) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(40,18,8,0.85) 100%);
+  --overlay-golden:   linear-gradient(180deg, rgba(80,40,10,0.55) 0%, rgba(231,111,46,0.05) 30%, rgba(0,0,0,0) 50%, rgba(40,15,8,0.9) 100%);
+  --overlay-coastal:  linear-gradient(180deg, rgba(8,24,40,0.55) 0%, rgba(31,78,95,0.05) 30%, rgba(0,0,0,0) 55%, rgba(8,18,32,0.85) 100%);
+  --overlay-neon:     linear-gradient(180deg, rgba(40,8,40,0.55) 0%, rgba(231,111,46,0.05) 30%, rgba(0,0,0,0) 50%, rgba(20,8,30,0.9) 100%);
+  --overlay-haze:     linear-gradient(180deg, rgba(40,30,10,0.6) 0%, rgba(231,150,80,0.04) 30%, rgba(0,0,0,0) 50%, rgba(30,20,10,0.85) 100%);
+  --overlay-cyan:     linear-gradient(180deg, rgba(8,40,60,0.55) 0%, rgba(60,140,160,0.05) 30%, rgba(0,0,0,0) 50%, rgba(8,30,40,0.85) 100%);
+  --overlay-farewell: linear-gradient(180deg, rgba(80,30,30,0.55) 0%, rgba(231,111,46,0.08) 30%, rgba(0,0,0,0) 50%, rgba(30,15,15,0.9) 100%);
+
+  /* Type scale — perfect fourth (1.333) */
+  --t-display-xl: clamp(4rem, 12vw, 9rem);
+  --t-display-lg: clamp(3rem, 8vw, 6rem);
+  --t-display: clamp(2.25rem, 5vw, 3.75rem);
+  --t-headline: clamp(1.75rem, 3.5vw, 2.5rem);
+  --t-title: 1.5rem;
+  --t-body-lg: 1.125rem;
+  --t-body: 1rem;
+  --t-caption: 0.875rem;
+  --t-mono: 0.8125rem;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-power: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-ui: 280ms;
+  --d-chapter: 600ms;
+  --d-hero: 1200ms;
+
+  /* Spacing rhythm */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max-w: 1440px;
+
+  /* Type families */
+  --serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --serif-zh: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+body[lang="zh"] {
+  font-family: 'Noto Sans SC', var(--sans);
+}
+
+img, picture, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+
+/* Selection */
+::selection { background: var(--sunfade); color: var(--bone); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

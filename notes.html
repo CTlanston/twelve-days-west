@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Notes · Twelve Days West</title>
+  <meta name="description" content="Reservations, safety, dress code, packing — everything you need to lock down before the trip." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' font-family='Georgia' font-style='italic'>12</text></svg>" />
+</head>
+<body lang="en">
+
+<nav class="nav is-visible">
+  <a class="nav__brand" href="./">Twelve Days <em>West</em></a>
+  <div class="nav__links">
+    <a href="./" data-i18n="nav.story">Story</a>
+    <a href="plan.html" data-i18n="nav.plan">Plan</a>
+    <a href="restaurants.html" data-i18n="nav.restaurants">Tables</a>
+    <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" class="active" data-i18n="nav.notes">Notes</a>
+    <div class="lang">
+      <button data-lang="en" class="is-active">EN</button>
+      <button data-lang="zh">中</button>
+    </div>
+  </div>
+  <button class="nav__toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<section class="section page-top">
+  <div class="section__eyebrow"><span data-en="TRIP NOTES" data-zh="行前须知">TRIP NOTES</span></div>
+  <h1 class="section__title">
+    <span data-en="What to lock down · what could go wrong · what to wear · what to pack." data-zh="必须锁定的 · 可能出错的 · 该怎么穿 · 该带什么。">What to lock down · what could go wrong · what to wear · what to pack.</span>
+  </h1>
+  <p class="section__sub">
+    <span data-en="Eight days of detail in one scroll. Read once, save the page, leave with confidence." data-zh="八天的细节一卷之中。读一遍，存下来，安心出发。">Eight days of detail in one scroll. Read once, save the page, leave with confidence.</span>
+  </p>
+
+  <!-- Reservations -->
+  <div class="notes-block notes-block--res">
+    <div class="notes-block__head">
+      <span class="mono" id="res-eyebrow">BOOK NOW</span>
+      <h2 class="serif" id="res-title">What to lock down before you leave.</h2>
+      <p id="res-sub" style="color: var(--ink-soft); max-width: 60ch;"></p>
+    </div>
+    <div class="res-list" id="res-list"></div>
+  </div>
+
+  <!-- Safety -->
+  <div class="notes-block notes-block--safety">
+    <div class="notes-block__head">
+      <span class="mono" id="safety-eyebrow">STAY SAFE</span>
+      <h2 class="serif" id="safety-title">What can go wrong, and what to do.</h2>
+    </div>
+    <div class="safety-grid" id="safety-grid"></div>
+  </div>
+
+  <!-- Dress -->
+  <div class="notes-block notes-block--dress">
+    <div class="notes-block__head">
+      <span class="mono" id="dress-eyebrow">WHAT TO WEAR</span>
+      <h2 class="serif" id="dress-title">Eight days, six microclimates, one suitcase.</h2>
+    </div>
+    <div class="dress-list" id="dress-list"></div>
+  </div>
+
+  <!-- Packing -->
+  <div class="notes-block notes-block--pack">
+    <div class="notes-block__head">
+      <span class="mono" id="pack-eyebrow">PACK SMART</span>
+      <h2 class="serif" id="pack-title">What goes in the bag.</h2>
+    </div>
+    <div class="pack-cols" id="pack-cols"></div>
+  </div>
+
+  <!-- Tips -->
+  <div class="notes-block notes-block--tips">
+    <div class="notes-block__head">
+      <span class="mono" id="tips-eyebrow">FIELD NOTES</span>
+      <h2 class="serif" id="tips-title">Things you only learn after the trip.</h2>
+    </div>
+    <ul class="tips-list" id="tips-list"></ul>
+  </div>
+</section>
+
+<section class="outro">
+  <p class="outro__quote serif">— ready when you are —</p>
+  <div class="outro__byline" data-i18n="outro.byline">BUILT IN 24H · BY CLAUDE CODE</div>
+</section>
+
+<script src="data/i18n.js"></script>
+<script src="data/notes.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  function init(){
+    if (!window.NOTES) return;
+    const lang = document.body.getAttribute('lang') || 'en';
+    const N = window.NOTES;
+
+    // Reservations
+    document.querySelector('#res-eyebrow').textContent = N.reservations.eyebrow[lang];
+    document.querySelector('#res-title').textContent = N.reservations.title[lang];
+    document.querySelector('#res-sub').textContent = N.reservations.sub[lang];
+    document.querySelector('#res-list').innerHTML = N.reservations.items.map(it => `
+      <article class="res-card">
+        <div class="res-card__stars">${'★'.repeat(it.stars)}<span style="opacity:0.2">${'★'.repeat(3-it.stars)}</span></div>
+        <div class="res-card__title serif">${it.title[lang]}</div>
+        <div class="res-card__when mono">${it.when[lang]} · ${it.channel}</div>
+        <div class="res-card__note">${it.note[lang]}</div>
+      </article>
+    `).join('');
+
+    // Safety
+    document.querySelector('#safety-eyebrow').textContent = N.safety.eyebrow[lang];
+    document.querySelector('#safety-title').textContent = N.safety.title[lang];
+    document.querySelector('#safety-grid').innerHTML = N.safety.items.map(it => `
+      <article class="safety-card">
+        <div class="safety-card__tag mono">${it.tag[lang]}</div>
+        <p>${it.text[lang]}</p>
+      </article>
+    `).join('');
+
+    // Dress
+    document.querySelector('#dress-eyebrow').textContent = N.dress.eyebrow[lang];
+    document.querySelector('#dress-title').textContent = N.dress.title[lang];
+    document.querySelector('#dress-list').innerHTML = N.dress.items.map(it => `
+      <article class="dress-card">
+        <div class="dress-card__day mono">${it.day}</div>
+        <p>${it.text[lang]}</p>
+      </article>
+    `).join('');
+
+    // Packing
+    document.querySelector('#pack-eyebrow').textContent = N.packing.eyebrow[lang];
+    document.querySelector('#pack-title').textContent = N.packing.title[lang];
+    document.querySelector('#pack-cols').innerHTML = N.packing.cols.map(col => `
+      <div class="pack-col">
+        <div class="pack-col__head mono">${col.head[lang]}</div>
+        <ul class="pack-col__items">
+          ${col.items.map(i => `<li>${i[lang]}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+
+    // Tips
+    document.querySelector('#tips-eyebrow').textContent = N.tips.eyebrow[lang];
+    document.querySelector('#tips-title').textContent = N.tips.title[lang];
+    document.querySelector('#tips-list').innerHTML = N.tips.items.map(it => `<li>${it[lang]}</li>`).join('');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  document.addEventListener('langchange', init);
+})();
+</script>
+
+</body>
+</html>

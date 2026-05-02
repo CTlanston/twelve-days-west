@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tables · Twelve Days West</title>
+  <meta name="description" content="33 restaurants across the California coast — grouped by city, story-mode." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://upload.wikimedia.org" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' font-family='Georgia' font-style='italic'>12</text></svg>" />
+</head>
+<body lang="en">
+
+<nav class="nav is-visible">
+  <a class="nav__brand" href="./">Twelve Days <em>West</em></a>
+  <div class="nav__links">
+    <a href="./" data-i18n="nav.story">Story</a>
+    <a href="plan.html" data-i18n="nav.plan">Plan</a>
+    <a href="restaurants.html" class="active" data-i18n="nav.restaurants">Tables</a>
+    <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" data-i18n="nav.notes">Notes</a>
+    <div class="lang">
+      <button data-lang="en" class="is-active">EN</button>
+      <button data-lang="zh">中</button>
+    </div>
+  </div>
+  <button class="nav__toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<!-- Intro -->
+<section class="section page-top">
+  <div class="section__eyebrow" data-i18n="restaurants.eyebrow">THIRTY-THREE TABLES</div>
+  <h1 class="section__title" data-i18n="restaurants.title">Where we eat. Where we don't.</h1>
+  <p class="section__sub" data-i18n="restaurants.sub">Thirty-three restaurants, picked from the source itineraries. Grouped by city, in trip order.</p>
+
+  <div class="filter-row" id="filters-row">
+    <div>
+      <label data-en="REGION" data-zh="区域">REGION</label>
+      <div class="chips" id="region-chips"></div>
+    </div>
+    <div>
+      <label data-en="TIER" data-zh="价位">TIER</label>
+      <div class="chips" id="tier-chips"></div>
+    </div>
+    <div>
+      <label data-en="STYLE" data-zh="类型">STYLE</label>
+      <div class="chips" id="tag-chips"></div>
+    </div>
+  </div>
+  <div id="result-count" class="mono" style="color: var(--mist); margin-bottom: 1rem;">— restaurants</div>
+</section>
+
+<!-- City story sections (rendered by JS) -->
+<main id="city-stories" class="city-stories" aria-label="Restaurants grouped by city"></main>
+
+<!-- Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal__inner" role="document">
+    <button class="modal__close" id="m-close" aria-label="Close">×</button>
+    <div class="modal__media"><img id="m-img" src="" alt="" /></div>
+    <div class="modal__body">
+      <div class="mono" id="m-city" style="color: var(--mist); margin-bottom: 0.5rem;"></div>
+      <h2 id="m-title" class="serif" style="font-size: 2rem; font-style: italic; margin-bottom: 0.5rem;"></h2>
+      <div id="m-type" style="color: var(--ink-soft); margin-bottom: 1rem;"></div>
+      <div id="m-tags" style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;"></div>
+      <div id="m-pp" class="mono" style="color: var(--pacific); margin-bottom: 1.25rem;"></div>
+      <div id="m-meta" style="background: var(--bone-warm); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: grid; gap: 0.5rem;"></div>
+      <a id="m-url" class="serif" style="display: inline-block; padding: 0.85rem 1.5rem; background: var(--ink); color: var(--bone); border-radius: 999px; font-size: 1rem; font-style: italic;" href="#" target="_blank" rel="noopener noreferrer" data-i18n="restaurants.modalReserve">Reserve →</a>
+    </div>
+  </div>
+</div>
+
+<section class="outro">
+  <p class="outro__quote serif">— a coast that eats well —</p>
+  <div class="outro__byline" data-i18n="outro.byline">BUILT IN 24H · BY CLAUDE CODE</div>
+</section>
+
+<script src="data/i18n.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  // City heroes — verified Wikipedia / curated photos per region
+  const CITY_HEROES = {
+    sf:    { name: { en: 'Bay Area',     zh: '湾区' },     img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/3840px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg' },
+    coast: { name: { en: 'The Coast',    zh: '海岸线' },   img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Bixby_Creek_Bridge%2C_California%2C_USA_-_May_2013.jpg/3840px-Bixby_Creek_Bridge%2C_California%2C_USA_-_May_2013.jpg' },
+    la:    { name: { en: 'Los Angeles',  zh: '洛杉矶' },   img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hollywood_Sign_%28Zuschnitt%29.jpg/3840px-Hollywood_Sign_%28Zuschnitt%29.jpg' },
+    sd:    { name: { en: 'San Diego',    zh: '圣地亚哥' }, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Hotel_del_Coronado.JPG/3840px-Hotel_del_Coronado.JPG' }
+  };
+  const REGIONS_ORDER = ['sf','coast','la','sd'];
+
+  const state = { region: 'all', tier: 'all', tag: 'all' };
+
+  function getChipLabel(type, val){
+    const lang = document.body.getAttribute('lang') || 'en';
+    const dict = window.I18N[lang].restaurants;
+    const key = type === 'region' ? 'filters' : (type === 'tier' ? 'tier' : 'tag');
+    return dict[key][val] || val;
+  }
+
+  function buildChips(targetId, type, options) {
+    const target = document.querySelector('#' + targetId);
+    target.innerHTML = options.map(o => `<button class="chip${state[type] === o ? ' is-active' : ''}" data-v="${o}">${getChipLabel(type, o)}</button>`).join('');
+    target.querySelectorAll('.chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state[type] = b.dataset.v;
+        target.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.v === b.dataset.v));
+        render();
+      });
+    });
+  }
+
+  function render(){
+    const items = window.RESTAURANTS.filter(r =>
+      (state.region === 'all' || r.region === state.region) &&
+      (state.tier === 'all' || r.price === state.tier) &&
+      (state.tag === 'all' || r.tag === state.tag)
+    );
+    const lang = document.body.getAttribute('lang') || 'en';
+    document.querySelector('#result-count').textContent = `${items.length} ${lang === 'zh' ? '家餐厅' : (items.length === 1 ? 'restaurant' : 'restaurants')}`;
+
+    const grouped = {};
+    REGIONS_ORDER.forEach(r => grouped[r] = []);
+    items.forEach(r => { if (grouped[r.region]) grouped[r.region].push(r); });
+
+    document.querySelector('#city-stories').innerHTML = REGIONS_ORDER
+      .filter(r => grouped[r].length > 0)
+      .map(region => {
+        const hero = CITY_HEROES[region];
+        return `
+          <section class="city-block" data-region="${region}">
+            <div class="city-hero">
+              <img src="${hero.img}" alt="${hero.name.en}" loading="lazy" decoding="async" />
+              <div class="city-hero__inner">
+                <div class="mono">${region.toUpperCase()} · ${grouped[region].length} ${lang === 'zh' ? '家' : 'tables'}</div>
+                <h2 class="serif" data-en="${hero.name.en}" data-zh="${hero.name.zh}">${hero.name[lang]}</h2>
+              </div>
+            </div>
+            <div class="city-grid grid grid--3">
+              ${grouped[region].map(r => `
+                <article class="r-card" data-id="${r.id}" tabindex="0" role="button">
+                  <div class="r-card__media">
+                    <img src="${r.img}" alt="${esc(r.name.en)}" loading="lazy" decoding="async" />
+                    <span class="price">${r.price}</span>
+                  </div>
+                  <div class="r-card__body">
+                    <div class="r-card__city">${r.city.toUpperCase()}</div>
+                    <h3 class="r-card__name" data-en="${esc(r.name.en)}" data-zh="${esc(r.name.zh)}">${r.name[lang]}</h3>
+                    <div class="r-card__tag" data-en="${esc(r.type.en)}" data-zh="${esc(r.type.zh)}">${r.type[lang]}${r.tag === 'must' ? '<span class="r-card__pin"> ★</span>' : ''}</div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+    document.querySelectorAll('.r-card').forEach(card => {
+      card.addEventListener('click', () => openModal(parseInt(card.dataset.id, 10)));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(parseInt(card.dataset.id, 10)); } });
+    });
+
+    // Fade-in city blocks
+    document.querySelectorAll('.city-block').forEach(el => {
+      new IntersectionObserver((entries, io) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 }).observe(el);
+    });
+  }
+
+  // Smart booking + parking guidance per tag (overridable per-entry via r.book / r.parking)
+  function bookingNote(r, lang) {
+    if (r.book) return r.book[lang] || r.book.en;
+    if (r.tag === 'must') return lang === 'zh' ? '⭐ 必约 · OpenTable / Resy 提前 2-3 周' : '⭐ Reservation required · OpenTable / Resy, 2–3 weeks ahead';
+    if (r.tag === 'hype') return lang === 'zh' ? 'Walk-in 但通常排队 30-60 分钟' : 'Walk-in but expect 30–60 min queue';
+    return lang === 'zh' ? 'Walk-in · 通常无需预约' : 'Walk-in · no reservation needed';
+  }
+  function parkingNote(r, lang) {
+    if (r.parking) return r.parking[lang] || r.parking.en;
+    // sensible defaults by city
+    if (r.city === 'San Francisco') return lang === 'zh' ? '街边停车困难 · 推荐 Uber/Lyft' : 'Street parking tough · Uber/Lyft recommended';
+    if (r.city === 'Los Angeles' || r.city === 'Hollywood' || r.city === 'Venice') return lang === 'zh' ? 'Valet $20-30 · 街边周边受限' : 'Valet $20–30 · street limited';
+    if (r.city === 'San Diego' || r.city === 'La Jolla') return lang === 'zh' ? 'Valet $15-20 · 街边 2 小时免费' : 'Valet $15–20 · 2hr free street';
+    if (r.city === 'Big Sur' || r.city === 'Pebble Beach') return lang === 'zh' ? 'Valet 免费（餐厅客人）' : 'Valet free for diners';
+    return lang === 'zh' ? '现场停车 · 通常 $5-15' : 'On-site parking · typically $5–15';
+  }
+
+  function openModal(id){
+    const r = window.RESTAURANTS.find(x => x.id === id);
+    if (!r) return;
+    const lang = document.body.getAttribute('lang') || 'en';
+    document.querySelector('#m-img').src = r.img;
+    document.querySelector('#m-img').alt = r.name.en;
+    document.querySelector('#m-city').textContent = r.city.toUpperCase();
+    document.querySelector('#m-title').textContent = r.name[lang];
+    document.querySelector('#m-type').textContent = r.type[lang];
+    document.querySelector('#m-pp').textContent = `${lang === 'zh' ? '人均' : 'PER PERSON'} ≈ $${r.per}`;
+    document.querySelector('#m-tags').innerHTML = `<span class="chip is-active">${r.price}</span><span class="chip is-active">${getChipLabel('tag', r.tag)}</span>`;
+    document.querySelector('#m-meta').innerHTML = `
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span class="mono" style="color: var(--sunfade); font-size: 0.65rem; letter-spacing: 0.2em; min-width: 60px;">${lang === 'zh' ? '预约' : 'BOOK'}</span>
+        <span style="font-size: 0.92rem; color: var(--ink-soft);">${bookingNote(r, lang)}</span>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span class="mono" style="color: var(--sunfade); font-size: 0.65rem; letter-spacing: 0.2em; min-width: 60px;">${lang === 'zh' ? '停车' : 'PARK'}</span>
+        <span style="font-size: 0.92rem; color: var(--ink-soft);">${parkingNote(r, lang)}</span>
+      </div>
+    `;
+    const a = document.querySelector('#m-url');
+    a.href = r.url || '#';
+    a.style.opacity = (!r.url || r.url === '#') ? '0.4' : '1';
+    document.querySelector('#modal').classList.add('is-open');
+  }
+
+  document.querySelector('#m-close').addEventListener('click', () => document.querySelector('#modal').classList.remove('is-open'));
+  document.querySelector('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') document.querySelector('#modal').classList.remove('is-open'); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('#modal').classList.remove('is-open'); });
+
+  function esc(s){return String(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+  buildChips('region-chips', 'region', ['all','sf','coast','la','sd']);
+  buildChips('tier-chips', 'tier', ['all','$','$$','$$$']);
+  buildChips('tag-chips', 'tag', ['all','must','hype','casual']);
+  render();
+
+  document.addEventListener('langchange', () => {
+    buildChips('region-chips', 'region', ['all','sf','coast','la','sd']);
+    buildChips('tier-chips', 'tier', ['all','$','$$','$$$']);
+    buildChips('tag-chips', 'tag', ['all','must','hype','casual']);
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>

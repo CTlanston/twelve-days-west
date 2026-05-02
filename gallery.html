@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gallery · Twelve Days West</title>
+  <meta name="description" content="A photographic lookbook from Honolulu to San Diego." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&family=Caveat&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28' font-family='Georgia' font-style='italic'>12</text></svg>" />
+  <style>
+    .lookbook { columns: 3 280px; column-gap: 1.25rem; }
+    .lookbook figure {
+      break-inside: avoid;
+      margin: 0 0 1.25rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--bone-warm);
+    }
+    .lookbook img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 800ms var(--ease-expo);
+      filter: saturate(0.92) contrast(1.04);
+    }
+    .lookbook figure:hover img { transform: scale(1.04); }
+    .lookbook figcaption {
+      position: absolute; left: 14px; bottom: 14px;
+      color: var(--bone);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .lookbook figure::after {
+      content: ''; position: absolute; inset: auto 0 0 0; height: 50%;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+      pointer-events: none;
+    }
+    .lookbook__placeholder {
+      background: var(--paper);
+      border: 1px solid rgba(26,22,20,0.08);
+      aspect-ratio: 4/3;
+      display: grid; place-items: center;
+      text-align: center;
+      color: var(--ink);
+    }
+    .lookbook__placeholder::after { display: none; }
+    .lookbook__placeholder .pl-place {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .lookbook__placeholder .pl-cap {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--mist);
+      margin-top: 0.6rem;
+    }
+    .lookbook__placeholder figcaption {
+      color: var(--ink-soft);
+      text-shadow: none;
+    }
+    .pol-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-block: 4rem;
+    }
+    .pol-row .polaroid:nth-child(2n) { transform: rotate(2.5deg); }
+    .pol-row .polaroid:nth-child(3n) { transform: rotate(-1.5deg); }
+  </style>
+</head>
+<body lang="en">
+
+<nav class="nav is-visible">
+  <a class="nav__brand" href="./">Twelve Days <em>West</em></a>
+  <div class="nav__links">
+    <a href="./" data-i18n="nav.story">Story</a>
+    <a href="plan.html" data-i18n="nav.plan">Plan</a>
+    <a href="restaurants.html" data-i18n="nav.restaurants">Tables</a>
+    <a href="gallery.html" class="active" data-i18n="nav.gallery">Gallery</a>
+    <a href="notes.html" data-i18n="nav.notes">Notes</a>
+    <div class="lang">
+      <button data-lang="en" class="is-active">EN</button>
+      <button data-lang="zh">中</button>
+    </div>
+  </div>
+  <button class="nav__toggle" aria-label="Menu"><span></span></button>
+</nav>
+
+<section class="section page-top">
+  <div class="section__eyebrow"><span data-en="LOOKBOOK" data-zh="图集">LOOKBOOK</span></div>
+  <h1 class="section__title">
+    <span data-en="One coast, in twelve frames." data-zh="一段海岸 · 十二帧。">One coast, in twelve frames.</span>
+  </h1>
+  <p class="section__sub">
+    <span data-en="Wallpaper-grade stills graded through one shared LUT — a film, not twelve stock photos." data-zh="经过同一组 LUT 调色的壁纸级静帧——一部电影，而非十二张库照。">Wallpaper-grade stills graded through one shared LUT — a film, not twelve stock photos.</span>
+  </p>
+
+  <div class="lookbook" id="lookbook"></div>
+
+  <div class="divider"></div>
+
+  <div style="text-align: center; margin-top: 3rem;">
+    <div class="mono" style="color: var(--mist); margin-bottom: 1rem;"><span data-en="MEMORIES" data-zh="记忆">MEMORIES</span></div>
+    <h2 class="serif" style="font-size: clamp(2rem, 4vw, 3rem); font-style: italic; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; margin-inline: auto;">
+      <span data-en="Six little Polaroids from the trip." data-zh="六张来自旅途的小宝丽来。">Six little Polaroids from the trip.</span>
+    </h2>
+  </div>
+
+  <div class="pol-row" id="pol-row"></div>
+</section>
+
+<section class="outro">
+  <p class="outro__quote serif">— a film, not a feed —</p>
+  <div class="outro__byline" data-i18n="outro.byline">BUILT IN 24H · BY CLAUDE CODE</div>
+</section>
+
+<script src="data/i18n.js"></script>
+<script src="data/chapters.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  const lookbook = document.querySelector('#lookbook');
+  if (!lookbook || !window.CHAPTERS) return;
+  lookbook.innerHTML = window.CHAPTERS.map(c => `
+    <figure>
+      <img src="${c.image.src}" alt="${c.headline.en}" loading="lazy" decoding="async" />
+      <figcaption>${c.num} · ${c.place.en.toUpperCase()}</figcaption>
+    </figure>
+  `).join('');
+
+  const realChapters = window.CHAPTERS;
+  const captionsByNum = {
+    '00': { en: 'Touchdown · Sunnyvale', zh: '着陆 · 森尼维尔' },
+    '01': { en: 'Stanford Quad', zh: 'Stanford 学府' },
+    '02': { en: 'Bixby, north side', zh: 'Bixby 北侧' },
+    '03': { en: 'Solvang windmill', zh: 'Solvang 风车' },
+    '04': { en: 'Hollywood Sign', zh: 'Hollywood Sign' },
+    '05': { en: 'La Jolla Shores', zh: 'La Jolla Shores' },
+    '06': { en: 'Hotel del · red roof', zh: 'Hotel del · 红顶' },
+    '07': { en: 'Last light', zh: '最后的光' }
+  };
+  function renderPols(){
+    const lang = document.body.getAttribute('lang') || 'en';
+    // Pick 6 across the spine
+    const picks = ['00','02','04','05','06','07'];
+    document.querySelector('#pol-row').innerHTML = picks.map(num => {
+      const c = realChapters.find(x => x.num === num);
+      if (!c) return '';
+      const cap = captionsByNum[c.num] ? captionsByNum[c.num][lang] : c.place[lang];
+      return `
+        <figure class="polaroid">
+          <img src="${c.image.src}" alt="${c.headline.en}" loading="lazy" />
+          <figcaption class="cap">${cap}</figcaption>
+        </figure>
+      `;
+    }).join('');
+  }
+  renderPols();
+  document.addEventListener('langchange', renderPols);
+})();
+</script>
+
+</body>
+</html>
